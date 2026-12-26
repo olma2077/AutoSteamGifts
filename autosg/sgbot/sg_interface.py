@@ -38,9 +38,9 @@ SG_ENTRY_DELAY = 20
 async def verify_token(token: str, session: Optional[AsyncSession] = None) -> bool:
     """Verify user-provided SteamGifts token"""
     if not session:
-        async with AsyncSession(impersonate="chrome124") as session:
-            session.cookies.set("PHPSESSID", token)
-            return await _verify_token(session)
+        async with AsyncSession(impersonate="chrome124") as new_session:
+            new_session.cookies.set("PHPSESSID", token)
+            return await _verify_token(new_session)
 
     return await _verify_token(session)
 
